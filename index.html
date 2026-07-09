@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Kawaii · Dark Mode</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --transition-speed: 0.7s;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            background: transparent;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card {
+            --bg-card: #FFF0F5;
+            --pink-light: #FFD1DC;
+            --pink-soft: #FFE4E1;
+            --pink-mid: #FFB6C1;
+            --pink-warm: #FF9EBB;
+            --text-dark: #5C3D5A;
+            --text-soft: #B090A0;
+            --flip-bg-top: #FFF9FD;
+            --flip-bg-mid: #FFF0F5;
+            --flip-bg-bot: #FFE4EC;
+            --flip-border: #FFD1DC;
+            --flip-shadow-inner: rgba(255, 182, 193, 0.4);
+            --flip-shadow-outer: rgba(255, 150, 180, 0.3);
+            --colon-color: #FF9EBB;
+            --colon-shadow: rgba(255, 150, 180, 0.5);
+            --card-shadow-1: rgba(255, 183, 197, 0.5);
+            --card-shadow-2: rgba(255, 215, 222, 0.9);
+            --card-gradient-end: rgba(255, 200, 210, 0.2);
+            --scanline-color: rgba(255, 255, 255, 0.15);
+            --toggle-bg: rgba(255, 183, 197, 0.35);
+            --toggle-border: #FFB6C1;
+            --toggle-hover-bg: rgba(255, 183, 197, 0.55);
+            --toggle-hover-border: #FF9EBB;
+            --toggle-shadow: rgba(255, 150, 180, 0.25);
+            --dot-color: #FF8A80;
+            --dot-shadow: #FFB6C1;
+            --greeting-color: #B090A0;
+            --sky-top: #FFE4F0;
+            --sky-mid: #FFD1DC;
+            --sky-bot: #FFF0F5;
+            --star-alpha: 0.4;
+            --cloud-alpha: 0.8;
+            --sun-color-1: #FFF9C4;
+            --sun-color-2: #FFE082;
+            --mascot-glow: none;
+            --mascot-border: transparent;
+
+            width: 100%;
+            max-width: 440px;
+            min-width: 280px;
+            background: var(--bg-card);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 12px 36px var(--card-shadow-1), 0 0 0 3px var(--card-shadow-2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+            z-index: 1;
+            transition: background var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease;
+        }
+
+        .card.dark-mode {
+            --bg-card: #1E1822;
+            --pink-light: #3D2535;
+            --pink-soft: #2A1D28;
+            --pink-mid: #6B3D5A;
+            --pink-warm: #D4859B;
+            --text-dark: #E8D5E0;
+            --text-soft: #B898A8;
+            --flip-bg-top: #2D1D2A;
+            --flip-bg-mid: #251820;
+            --flip-bg-bot: #1E141A;
+            --flip-border: #6B3D5A;
+            --flip-shadow-inner: rgba(0, 0, 0, 0.5);
+            --flip-shadow-outer: rgba(0, 0, 0, 0.4);
+            --colon-color: #D4859B;
+            --colon-shadow: rgba(212, 133, 155, 0.5);
+            --card-shadow-1: rgba(0, 0, 0, 0.5);
+            --card-shadow-2: rgba(60, 30, 50, 0.6);
+            --card-gradient-end: rgba(0, 0, 0, 0.3);
+            --scanline-color: rgba(255, 255, 255, 0.05);
+            --toggle-bg: rgba(180, 130, 160, 0.3);
+            --toggle-border: #6B3D5A;
+            --toggle-hover-bg: rgba(180, 130, 160, 0.5);
+            --toggle-hover-border: #D4859B;
+            --toggle-shadow: rgba(0, 0, 0, 0.4);
+            --dot-color: #D4859B;
+            --dot-shadow: #6B3D5A;
+            --greeting-color: #B898A8;
+            --sky-top: #0D0A12;
+            --sky-mid: #1A1420;
+            --sky-bot: #1E1822;
+            --star-alpha: 0.7;
+            --cloud-alpha: 0.3;
+            --sun-color-1: #FFF9C4;
+            --sun-color-2: #FFE082;
+            --mascot-glow: 0 0 35px rgba(255, 183, 197, 0.4), 0 0 70px rgba(255, 150, 180, 0.25);
+            --mascot-border: 3px solid rgba(255, 183, 197, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, transparent 40%, transparent 60%, var(--card-gradient-end) 100%);
+            pointer-events: none;
+            z-index: 20;
+            transition: background var(--transition-speed) ease;
+        }
+
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 25;
+            background: repeating-linear-gradient(0deg,
+                    var(--scanline-color) 0px,
+                    var(--scanline-color) 2px,
+                    transparent 2px,
+                    transparent 5px);
+            border-radius: 30px;
+            transition: background var(--transition-speed) ease;
+        }
+
+        .sky-strip {
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 440 / 175;
+            overflow: hidden;
+            flex-shrink: 0;
+            z-index: 1;
+            background: var(--sky-top);
+            transition: background var(--transition-speed) ease;
+        }
+        #pixelSky {
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        .mascot-container {
+            display: flex;
+            justify-content: center;
+            margin-top: -38px;
+            position: relative;
+            z-index: 16;
+            transform: scale(0.8);
+            transform-origin: top center;
+        }
+        .pixel-girl {
+            display: grid;
+            grid-template-columns: repeat(12, 12px);
+            grid-template-rows: repeat(10, 12px);
+            gap: 0;
+            width: 144px;
+            height: 120px;
+            position: relative;
+            animation: mascotBounce 4s ease-in-out infinite;
+            will-change: transform;
+            box-shadow: var(--mascot-glow);
+            border-radius: 20px;
+            transition: box-shadow var(--transition-speed) ease;
+        }
+        .pixel-girl::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 20%;
+            width: 60%;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        @keyframes mascotBounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            25% {
+                transform: translateY(-4px);
+            }
+            50% {
+                transform: translateY(-1px);
+            }
+            70% {
+                transform: translateY(-3px);
+            }
+        }
+        .pixel {
+            width: 12px;
+            height: 12px;
+            background: transparent;
+        }
+        .p-hair {
+            background: #FFB7C5;
+        }
+        .p-hair-dark {
+            background: #F497A8;
+        }
+        .p-skin {
+            background: #FFE0C8;
+        }
+        .p-skin-dark {
+            background: #F5D0B0;
+        }
+        .p-eye {
+            background: #4A3B4C;
+        }
+        .p-eye-shine {
+            background: #FFFFFF;
+        }
+        .p-blush {
+            background: #FF8A80;
+        }
+        .p-mouth {
+            background: #E55A30;
+        }
+        .p-dress {
+            background: #D1C4E9;
+        }
+        .p-dress-light {
+            background: #E8E0F0;
+        }
+        .p-heart {
+            background: #FF8A80;
+        }
+        .p-none {
+            background: transparent;
+        }
+        .blink-cover {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #FFE0C8;
+            z-index: 10;
+            animation: pixelBlink 4s infinite;
+        }
+        .blink-left {
+            top: 36px;
+            left: 36px;
+        }
+        .blink-right {
+            top: 36px;
+            left: 96px;
+        }
+        @keyframes pixelBlink {
+            0%,
+            42%,
+            46%,
+            100% {
+                opacity: 0;
+            }
+            44% {
+                opacity: 1;
+            }
+        }
+
+        .time-section {
+            padding: 2px 24px 24px 24px;
+            text-align: center;
+            position: relative;
+            z-index: 14;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .greeting-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            color: var(--greeting-color);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+            min-height: 30px;
+            transition: color var(--transition-speed) ease;
+        }
+        .greeting-emoji {
+            font-size: 1.4rem;
+            animation: bounceEmoji 3s ease-in-out infinite;
+        }
+        @keyframes bounceEmoji {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            20% {
+                transform: translateY(-6px) scale(1.1);
+            }
+            50% {
+                transform: translateY(-2px);
+            }
+            75% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .flip-clock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+        .flip-unit {
+            perspective: 500px;
+            width: 72px;
+            height: 104px;
+            position: relative;
+        }
+        .flip-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 16px;
+        }
+        .flip-card.flipping {
+            transform: rotateX(-180deg);
+        }
+        .flip-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            background: linear-gradient(180deg, var(--flip-bg-top) 0%, var(--flip-bg-mid) 40%, var(--flip-bg-bot) 100%);
+            border: 3px solid var(--flip-border);
+            box-shadow: inset 0 -3px 8px var(--flip-shadow-inner), 0 6px 16px var(--flip-shadow-outer);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 3.5rem;
+            color: var(--text-dark);
+            text-shadow: 2px 2px 0 rgba(255, 183, 197, 0.5);
+            line-height: 1;
+            transition: background var(--transition-speed) ease,
+                border-color var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease,
+                color var(--transition-speed) ease;
+        }
+        .flip-front {
+            transform: rotateX(0deg);
+            z-index: 2;
+        }
+        .flip-back {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .flip-colon {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 3rem;
+            color: var(--colon-color);
+            text-shadow: 1px 1px 0 var(--colon-shadow);
+            width: 18px;
+            text-align: center;
+            opacity: 1;
+            transition: opacity 0.12s, color var(--transition-speed) ease;
+            margin: 0 6px;
+        }
+        .flip-colon.hidden {
+            opacity: 0.15;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .format-toggle,
+        .mode-toggle {
+            background: var(--toggle-bg);
+            border: 2px solid var(--toggle-border);
+            border-radius: 24px;
+            padding: 6px 18px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.04em;
+            box-shadow: 0 2px 8px var(--toggle-shadow);
+        }
+        .format-toggle:hover,
+        .mode-toggle:hover {
+            background: var(--toggle-hover-bg);
+            border-color: var(--toggle-hover-border);
+            transform: translateY(-2px);
+        }
+        .mode-toggle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .date-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-soft);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            transition: color var(--transition-speed) ease;
+        }
+        .breathing-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--dot-color);
+            box-shadow: 0 0 12px var(--dot-shadow);
+            animation: breathe 1s ease-in-out infinite;
+            transition: background var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease;
+        }
+        @keyframes breathe {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            30% {
+                transform: scale(2);
+                opacity: 1;
+            }
+            60% {
+                transform: scale(1.3);
+                opacity: 0.75;
+            }
+        }
+
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+            overflow: hidden;
+        }
+        .floating-heart {
+            position: absolute;
+            font-size: 16px;
+            animation: floatHeart 6s linear forwards;
+            opacity: 0;
+        }
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100%) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120%) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scanlines {
+                background: none;
+            }
+            .breathing-dot {
+                animation: breatheReduced 1s ease-in-out infinite;
+            }
+            .flip-card.flipping {
+                transition: none;
+                transform: rotateX(0);
+            }
+            .pixel-girl {
+                animation: none;
+            }
+            .greeting-emoji {
+                animation: none;
+            }
+            .blink-cover {
+                animation: none;
+                opacity: 0;
+            }
+            .floating-heart {
+                animation: none;
+                display: none;
+            }
+            @keyframes breatheReduced {
+                0%,
+                100% {
+                    transform: scale(1);
+                    opacity: 0.5;
+                }
+                50% {
+                    transform: scale(1.6);
+                    opacity: 0.85;
+                }
+            }
+        }
+
+        @media (max-width: 380px) {
+            .flip-unit {
+                width: 56px;
+                height: 82px;
+            }
+            .flip-face {
+                font-size: 2.6rem;
+            }
+            .flip-colon {
+                font-size: 2.2rem;
+            }
+            .format-toggle,
+            .mode-toggle {
+                font-size: 0.7rem;
+                padding: 4px 12px;
+            }
+            .mode-toggle {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+            .mascot-container {
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" id="mainCard">
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="hearts-container" id="heartsContainer" aria-hidden="true"></div>
+
+        <div class="sky-strip">
+            <canvas id="pixelSky" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="mascot-container">
+            <div class="pixel-girl" id="pixelGirlContainer">
+                <div class="blink-cover blink-left"></div>
+                <div class="blink-cover blink-right"></div>
+            </div>
+        </div>
+
+        <div class="time-section">
+            <div class="greeting-row">
+                <span class="greeting-emoji" id="greetingEmoji">🌸</span>
+                <span id="greetingText">Good morning!</span>
+            </div>
+            <div class="flip-clock">
+                <div class="flip-unit" id="hourTens">
+                    <div class="flip-card"><div class="flip-face flip-front" id="hourTensFront">0</div><div class="flip-face flip-back" id="hourTensBack">0</div></div>
+                </div>
+                <div class="flip-unit" id="hourOnes">
+                    <div class="flip-card"><div class="flip-face flip-front" id="hourOnesFront">0</div><div class="flip-face flip-back" id="hourOnesBack">0</div></div>
+                </div>
+                <div class="flip-colon" id="timeColon">:</div>
+                <div class="flip-unit" id="minTens">
+                    <div class="flip-card"><div class="flip-face flip-front" id="minTensFront">0</div><div class="flip-face flip-back" id="minTensBack">0</div></div>
+                </div>
+                <div class="flip-unit" id="minOnes">
+                    <div class="flip-card"><div class="flip-face flip-front" id="minOnesFront">0</div><div class="flip-face flip-back" id="minOnesBack">0</div></div>
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <button class="format-toggle" id="formatToggle" title="Toggle 12/24 hour">12h</button>
+                <button class="mode-toggle" id="modeToggle" title="Switch dark/light mode">🌙</button>
+            </div>
+
+            <div class="date-row">
+                <span id="dateDisplay">Wednesday, July 9</span>
+                <span class="breathing-dot" aria-hidden="true"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ── State ──────────────────────────────
+            let is24Hour = false;
+            let isDarkMode = false;
+            const card = document.getElementById('mainCard');
+            const modeToggle = document.getElementById('modeToggle');
+            const formatToggle = document.getElementById('formatToggle');
+
+            // ── Pixel Girl Data ────────────────────
+            const pixelGridData = [
+                ['p-none','p-none','p-none','p-none','p-hair','p-hair','p-hair','p-hair','p-none','p-none','p-none','p-none'],
+                ['p-none','p-none','p-hair','p-hair','p-skin','p-skin','p-skin','p-skin','p-hair','p-hair','p-none','p-none'],
+                ['p-none','p-hair','p-hair-dark','p-hair','p-skin','p-eye','p-skin','p-skin','p-hair','p-hair-dark','p-hair','p-none'],
+                ['p-none','p-hair','p-hair-dark','p-hair','p-skin','p-eye','p-skin','p-skin','p-hair','p-hair-dark','p-hair','p-none'],
+                ['p-hair-dark','p-hair','p-hair','p-skin','p-skin','p-blush','p-skin','p-skin','p-hair','p-hair','p-hair','p-hair-dark'],
+                ['p-hair-dark','p-hair','p-hair','p-skin','p-skin','p-mouth','p-skin','p-skin','p-hair','p-hair','p-hair','p-hair-dark'],
+                ['p-hair-dark','p-hair','p-dress','p-dress','p-dress','p-dress','p-dress','p-dress','p-dress','p-hair','p-hair','p-hair-dark'],
+                ['p-none','p-dress-light','p-dress','p-dress','p-heart','p-dress','p-dress','p-heart','p-dress','p-dress','p-dress-light','p-none'],
+                ['p-none','p-none','p-dress-light','p-dress','p-dress','p-dress','p-dress','p-dress','p-dress','p-dress-light','p-none','p-none'],
+                ['p-none','p-none','p-none','p-dress-light','p-dress-light','p-dress-light','p-dress-light','p-dress-light','p-dress-light','p-none','p-none','p-none'],
+            ];
+
+            const container = document.getElementById('pixelGirlContainer');
+            pixelGridData.forEach(row => {
+                row.forEach(className => {
+                    const pixel = document.createElement('div');
+                    pixel.className = 'pixel ' + className;
+                    container.appendChild(pixel);
+                });
+            });
+
+            // ── Floating Hearts ────────────────────
+            const heartsContainer = document.getElementById('heartsContainer');
+            const lightHearts = ['♥', '♡', '❤', '🩷', '🌸'];
+            const darkHearts = ['⭐', '🌙', '✨', '💫', '🕯️'];
+            function createHeart() {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart';
+                const symbols = isDarkMode ? darkHearts : lightHearts;
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 90 + '%';
+                heart.style.animationDuration = (5 + Math.random() * 8) + 's';
+                heart.style.fontSize = (10 + Math.random() * 12) + 'px';
+                heartsContainer.appendChild(heart);
+                heart.addEventListener('animationend', () => heart.remove());
+            }
+            setInterval(() => {
+                if (document.querySelectorAll('.floating-heart').length < 8) createHeart();
+            }, 1200);
+
+            // ── Canvas Pixel Sky ────────────────────
+            const canvas = document.getElementById('pixelSky');
+            const ctx = canvas.getContext('2d');
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                if (canvas.width !== rect.width || canvas.height !== rect.height) {
+                    canvas.width = rect.width;
+                    canvas.height = rect.height;
+                }
+            }
+            const stars = [];
+            for (let i = 0; i < 60; i++) {
+                stars.push({
+                    x: Math.random() * 500,
+                    y: Math.random() * 200,
+                    size: Math.random() < 0.6 ? 1 : 2,
+                    twinkle: Math.random() * Math.PI * 2,
+                    speed: 0.02 + Math.random() * 0.03,
+                });
+            }
+
+            function drawSky() {
+                resizeCanvas();
+                const w = canvas.width, h = canvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                const grad = ctx.createLinearGradient(0, 0, 0, h);
+                if (isDarkMode) {
+                    grad.addColorStop(0, '#0D0A12');
+                    grad.addColorStop(0.5, '#1A1420');
+                    grad.addColorStop(1, '#1E1822');
+                } else {
+                    grad.addColorStop(0, '#FFE4F0');
+                    grad.addColorStop(0.5, '#FFD1DC');
+                    grad.addColorStop(1, '#FFF0F5');
+                }
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                stars.forEach(star => {
+                    star.twinkle += star.speed;
+                    const baseAlpha = isDarkMode ? 0.5 : 0.4;
+                    const alpha = baseAlpha + Math.sin(star.twinkle) * 0.3;
+                    ctx.fillStyle = isDarkMode
+                        ? `rgba(255,220,240,${alpha})`
+                        : `rgba(255,255,255,${alpha})`;
+                    ctx.fillRect(Math.floor(star.x % w), Math.floor(star.y), star.size, star.size);
+                });
+
+                function drawCloud(cx, cy, scale) {
+                    ctx.fillStyle = isDarkMode ? 'rgba(40,30,50,0.5)' : '#FFFFFF';
+                    ctx.globalAlpha = isDarkMode ? 0.5 : 0.8;
+                    ctx.fillRect(cx, cy, 20*scale, 8*scale);
+                    ctx.fillRect(cx+8*scale, cy-6*scale, 18*scale, 10*scale);
+                    ctx.fillRect(cx+24*scale, cy+2*scale, 14*scale, 6*scale);
+                    ctx.globalAlpha = 1;
+                }
+                drawCloud(w*0.1, h*0.55, 0.8);
+                drawCloud(w*0.65, h*0.45, 0.7);
+                drawCloud(w*0.85, h*0.6, 0.6);
+
+                if (isDarkMode) {
+                    // Moon
+                    ctx.fillStyle = '#FFF5E8';
+                    ctx.fillRect(w*0.72, h*0.18, 22, 22);
+                    ctx.fillStyle = '#FFECD0';
+                    ctx.fillRect(w*0.72+2, h*0.18+2, 18, 18);
+                    ctx.fillStyle = '#FFF9F0';
+                    ctx.fillRect(w*0.72+5, h*0.18+5, 8, 8);
+                    ctx.fillStyle = '#E0D0B8';
+                    ctx.fillRect(w*0.72+14, h*0.18+4, 5, 5);
+                } else {
+                    ctx.fillStyle = '#FFF9C4';
+                    ctx.fillRect(w*0.75, h*0.15, 16, 16);
+                    ctx.fillStyle = '#FFE082';
+                    ctx.fillRect(w*0.75+4, h*0.15+4, 8, 8);
+                }
+            }
+
+            function animateSky() {
+                drawSky();
+                requestAnimationFrame(animateSky);
+            }
+            animateSky();
+
+            // ── Clock Logic ────────────────────────
+            const timeColon = document.getElementById('timeColon');
+            const dateDisplay = document.getElementById('dateDisplay');
+            const greetingText = document.getElementById('greetingText');
+            const greetingEmoji = document.getElementById('greetingEmoji');
+
+            const flipUnits = {
+                hourTens: { front: document.getElementById('hourTensFront'), back: document.getElementById('hourTensBack'), card: document.querySelector('#hourTens .flip-card') },
+                hourOnes: { front: document.getElementById('hourOnesFront'), back: document.getElementById('hourOnesBack'), card: document.querySelector('#hourOnes .flip-card') },
+                minTens: { front: document.getElementById('minTensFront'), back: document.getElementById('minTensBack'), card: document.querySelector('#minTens .flip-card') },
+                minOnes: { front: document.getElementById('minOnesFront'), back: document.getElementById('minOnesBack'), card: document.querySelector('#minOnes .flip-card') },
+            };
+            let currentDigits = { hourTens:'', hourOnes:'', minTens:'', minOnes:'' };
+
+            function initDigit(u, d) { flipUnits[u].front.textContent = d; flipUnits[u].back.textContent = d; currentDigits[u] = d; }
+            function flipDigit(u, d) {
+                if (currentDigits[u] === d) return;
+                const unit = flipUnits[u];
+                if (unit.card.classList.contains('flipping')) return;
+                unit.back.textContent = d;
+                unit.card.classList.add('flipping');
+                const handler = () => {
+                    unit.front.textContent = d;
+                    currentDigits[u] = d;
+                    unit.card.classList.remove('flipping');
+                    unit.card.removeEventListener('transitionend', handler);
+                };
+                unit.card.addEventListener('transitionend', handler, { once: true });
+                setTimeout(() => {
+                    if (unit.card.classList.contains('flipping')) {
+                        unit.front.textContent = d;
+                        currentDigits[u] = d;
+                        unit.card.classList.remove('flipping');
+                    }
+                }, 800);
+            }
+
+            function updateTime() {
+                const now = new Date();
+                const h24 = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+                let hourStr = is24Hour ? String(h24).padStart(2,'0') : String((h24%12||12)).padStart(2,'0');
+                const minStr = String(m).padStart(2,'0');
+                flipDigit('hourTens', hourStr[0]); flipDigit('hourOnes', hourStr[1]);
+                flipDigit('minTens', minStr[0]); flipDigit('minOnes', minStr[1]);
+                timeColon.classList.toggle('hidden', s % 2 !== 0);
+
+                const wd = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+                const mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                dateDisplay.textContent = wd[now.getDay()] + ', ' + mo[now.getMonth()] + ' ' + now.getDate();
+
+                let greet, emoji;
+                if (h24 >= 5 && h24 < 12) { greet='Good morning!'; emoji='🌸'; }
+                else if (h24 >= 12 && h24 < 17) { greet='Good afternoon~'; emoji='🍰'; }
+                else if (h24 >= 17 && h24 < 21) { greet='Good evening!'; emoji='🌅'; }
+                else { greet='Sweet dreams~'; emoji='🌙'; }
+                greetingText.textContent = greet; greetingEmoji.textContent = emoji;
+            }
+
+            // ── Toggle Handlers ──────────────────────
+            formatToggle.addEventListener('click', () => {
+                is24Hour = !is24Hour;
+                formatToggle.textContent = is24Hour ? '24h' : '12h';
+                updateTime();
+            });
+
+            modeToggle.addEventListener('click', () => {
+                isDarkMode = !isDarkMode;
+                if (isDarkMode) {
+                    card.classList.add('dark-mode');
+                    modeToggle.textContent = '☀️';
+                    modeToggle.title = 'Switch to light mode';
+                } else {
+                    card.classList.remove('dark-mode');
+                    modeToggle.textContent = '🌙';
+                    modeToggle.title = 'Switch to dark mode';
+                }
+                drawSky();
+            });
+
+            // ── Init ──────────────────────────────────
+            const nowInit = new Date();
+            const hInit = nowInit.getHours();
+            let initH = is24Hour ? String(hInit).padStart(2,'0') : String((hInit%12||12)).padStart(2,'0');
+            const initM = String(nowInit.getMinutes()).padStart(2,'0');
+            initDigit('hourTens', initH[0]); initDigit('hourOnes', initH[1]);
+            initDigit('minTens', initM[0]); initDigit('minOnes', initM[1]);
+            updateTime();
+            setInterval(updateTime, 1000);
+        })();
+    </script>
+</body>
+</html>
